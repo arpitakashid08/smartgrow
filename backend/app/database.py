@@ -1,14 +1,20 @@
+
 import sqlite3
 import os
 
-DATABASE = os.path.join(
-    os.path.dirname(__file__),
-    "..",
-    "instance",
-    "smartgrow.db"
-)
-
-DATABASE = os.path.abspath(DATABASE)
+# Use temporary storage on Vercel.
+# Continue using the existing SQLite database locally.
+if os.environ.get("VERCEL"):
+    DATABASE = "/tmp/smartgrow.db"
+else:
+    DATABASE = os.path.abspath(
+        os.path.join(
+            os.path.dirname(__file__),
+            "..",
+            "instance",
+            "smartgrow.db"
+        )
+    )
 
 
 def get_db():
